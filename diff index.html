@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>超收玩家｜RePointers 積分獵人抽獎</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at top, #e0fff4, #f4f7ff);
+      color: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      width: 90%;
+      max-width: 480px;
+      background: #ffffffcc;
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      padding: 24px 20px 28px;
+    }
+    .title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      text-align: center;
+      color: #666;
+      margin-bottom: 18px;
+    }
+    .tag-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e6f5ff;
+      color: #0366d6;
+    }
+    .tag.green {
+      background: #e4f8ec;
+      color: #0f9d58;
+    }
+    .tag.orange {
+      background: #fff0dd;
+      color: #ff8a00;
+    }
+    .info-box {
+      background: #f7fafc;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 18px;
+    }
+    .info-box strong {
+      color: #0f9d58;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #00c896, #00a2ff);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s;
+      box-shadow: 0 8px 18px rgba(0, 168, 148, 0.4);
+    }
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 4px 10px rgba(0, 168, 148, 0.35);
+      filter: brightness(0.98);
+    }
+    .result {
+      margin-top: 18px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e3e8ff;
+      display: none;
+    }
+    .result-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .prize-name {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .prize-rarity {
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+    .prize-rarity span {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .rarity-rare {
+      background: #fff0dd;
+      color: #ff8a00;
+    }
+    .rarity-epic {
+      background: #f6e5ff;
+      color: #9b51e0;
+    }
+    .rarity-normal {
+      background: #e6f5ff;
+      color: #0366d6;
+    }
+    .prize-desc {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .points {
+      font-size: 0.85rem;
+      color: #0f9d58;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .impact {
+      font-size: 0.8rem;
+      color: #777;
+    }
+    .footer {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">超收玩家｜RePointers 積分獵人</div>
+    <div class="subtitle">感謝你掃描回收 QRcode，現在來抽一張永續卡吧！</div>
+
+    <div class="tag-row">
+      <div class="tag green">回收→積分</div>
+      <div class="tag">我的回收冒險日誌</div>
+      <div class="tag orange">假抽獎示範頁</div>
+    </div>
+
+    <div class="info-box">
+      本頁為<span style="font-weight:600;">示範用假抽獎頁面</span>，不會真的發放獎品。<br>
+      但抽到的卡牌、積分與減碳數據都設計成<span style="font-weight:600;">接近真實系統的體驗</span>。
+    </div>
+
+    <button class="btn" id="drawBtn">開始抽卡 🎲</button>
+
+    <div class="result" id="resultBox">
+      <div class="result-title">你今天身為「積分獵人」的戰利品：</div>
+      <div class="prize-name" id="prizeName"></div>
+      <div class="prize-rarity" id="prizeRarity"></div>
+      <div class="prize-desc" id="prizeDesc"></div>
+      <div class="points" id="pointsText"></div>
+      <div class="impact" id="impactText"></div>
+    </div>
+
+    <div class="footer">
+      此頁僅供 2025 永續智慧創新黑客松簡報示意使用。<br>
+      正式版本將串接真實回收與積分系統。
+    </div>
+  </div>
+
+  <script>
+    // 假抽獎獎項池（可自由調整）
+    const prizes = [
+      {
+        name: "海洋保育大使",
+        rarity: "epic",
+        desc: "恭喜！你今天的回收行動，讓一隻假想海龜成功遠離塑膠袋。",
+        points: 50,
+        impact: "系統估算：等同減少約 0.8 公斤碳排。"
+      },
+      {
+        name: "減碳達人",
+        rarity: "rare",
+        desc: "你的每一次掃碼，都在替宏全 rPET 循環補上一塊拼圖。",
+        points: 30,
+        impact: "系統估算：等同種下一棵小樹 1 週的吸碳量。"
+      },
+      {
+        name: "日常回收英雄",
+        rarity: "normal",
+        desc: "看似平凡的回收動作，其實正在修復未來的日常風景。",
+        points: 10,
+        impact: "系統估算：等同少用一個新塑膠瓶的原生材料。"
+      },
+      {
+        name: "社區循環推手",
+        rarity: "rare",
+        desc: "你為附近的回收據點貢獻了一筆可被量化的回收紀錄。",
+        points: 25,
+        impact: "這筆數據未來可被納入 ESG 永續報告。"
+      }
+    ];
+
+    function drawPrize() {
+      // 簡單假權重：epic 稀有一點，normal 機率較高
+      const pool = [
+        prizes[0], // epic
+        prizes[1], prizes[1], // rare
+        prizes[2], prizes[2], prizes[2], // normal
+        prizes[3], prizes[3] // rare
+      ];
+      const idx = Math.floor(Math.random() * pool.length);
+      return pool[idx];
+    }
+
+    function getRarityLabel(rarity) {
+      if (rarity === "epic") {
+        return { text: "傳說卡", className: "rarity-epic" };
+      } else if (rarity === "rare") {
+        return { text: "稀有卡", className: "rarity-rare" };
+      } else {
+        return { text: "一般卡", className: "rarity-normal" };
+      }
+    }
+
+    const btn = document.getElementById("drawBtn");
+    const resultBox = document.getElementById("resultBox");
+    const prizeName = document.getElementById("prizeName");
+    const prizeRarity = document.getElementById("prizeRarity");
+    const prizeDesc = document.getElementById("prizeDesc");
+    const pointsText = document.getElementById("pointsText");
+    const impactText = document.getElementById("impactText");
+
+    btn.addEventListener("click", () => {
+      const prize = drawPrize();
+      const rarity = getRarityLabel(prize.rarity);
+
+      prizeName.textContent = prize.name;
+      prizeDesc.textContent = prize.desc;
+      pointsText.textContent = `本次掃碼獲得：+${prize.points} 積分（示意用假數值）`;
+      impactText.textContent = prize.impact;
+
+      prizeRarity.innerHTML = `<span class="${rarity.className}">${rarity.text}</span>`;
+
+      resultBox.style.display = "block";
+    });
+  </script>
+</body>
+</html>

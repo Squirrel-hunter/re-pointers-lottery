@@ -3,261 +3,812 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>超收玩家｜RePointers 積分獵人抽獎</title>
+  <title>超收玩家｜RePointers 積分獵人 抽卡體驗</title>
   <style>
+    :root {
+      --green: #00c896;
+      --blue: #00a2ff;
+      --deep-blue: #050816;
+      --card-bg: #ffffffee;
+      --radius-xl: 24px;
+    }
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-      background: radial-gradient(circle at top, #e0fff4, #f4f7ff);
-      color: #222;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
+        "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #2af59822, transparent 55%),
+        radial-gradient(circle at 100% 0%, #00a2ff33, transparent 55%),
+        radial-gradient(circle at 0% 100%, #f6d36533, transparent 55%),
+        radial-gradient(circle at 100% 100%, #f093fb33, transparent 55%),
+        var(--deep-blue);
+      color: #111827;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
+      padding: 20px 12px;
     }
+
     .card {
-      width: 90%;
+      width: 100%;
       max-width: 480px;
-      background: #ffffffcc;
-      backdrop-filter: blur(10px);
-      border-radius: 24px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
-      padding: 24px 20px 28px;
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
     }
-    .title {
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 0 0, #00f5a0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #00a2ff, transparent 55%);
+      opacity: 0.14;
+      z-index: -1;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 20%, #ffffffdd, #00c896);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.4rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 4px;
+      box-shadow: 0 6px 14px rgba(0, 200, 150, 0.6);
+      color: #064e3b;
+    }
+    .title-wrap { flex: 1; }
+    .title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #111827;
     }
     .subtitle {
-      font-size: 0.9rem;
-      text-align: center;
-      color: #666;
-      margin-bottom: 18px;
-    }
-    .tag-row {
+      font-size: 0.78rem;
+      color: #6b7280;
       display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 4px;
+      margin-top: 1px;
       flex-wrap: wrap;
+    }
+    .subtitle span.chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+
+    .tag-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     .tag {
       font-size: 0.7rem;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: #e6f5ff;
-      color: #0366d6;
+      background: #e5f0ff;
+      color: #1d4ed8;
     }
-    .tag.green {
-      background: #e4f8ec;
-      color: #0f9d58;
+    .tag.green { background: #e4f8ec; color: #0f9d58; }
+    .tag.orange { background: #fff3e0; color: #f97316; }
+
+    .section-title {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
-    .tag.orange {
-      background: #fff0dd;
-      color: #ff8a00;
+    .section-title small { font-size: 0.7rem; color: #9ca3af; }
+
+    /* 類別 pills */
+    .scene-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .info-box {
-      background: #f7fafc;
-      border-radius: 16px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      color: #555;
-      margin-bottom: 18px;
+    .scene-pill {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #4b5563;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s ease;
     }
-    .info-box strong {
-      color: #0f9d58;
+    .scene-pill span.emoji { font-size: 0.9rem; }
+    .scene-pill.active {
+      border-color: #22c55e;
+      background: #ecfdf5;
+      color: #166534;
+      box-shadow: 0 0 0 1px #bbf7d0;
     }
-    .btn {
+
+    /* 積分進度條 */
+    .progress-wrap {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .progress-bar {
       width: 100%;
-      padding: 12px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #22d3ee);
+      transition: width 0.25s ease-out;
+    }
+
+    /* 抽獎區 */
+    .lottery-box {
+      margin-top: 16px;
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ecfeff, #eef2ff);
+      border: 1px solid #d1fae5;
+      position: relative;
+      overflow: hidden;
+    }
+    .lottery-box::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      opacity: 0.15;
+      background:
+        radial-gradient(circle at 0 0, #22c55e, transparent 55%),
+        radial-gradient(circle at 100% 100%, #3b82f6, transparent 55%);
+      z-index: -1;
+    }
+    .lottery-text {
+      font-size: 0.8rem;
+      color: #374151;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lottery-text span.icon { font-size: 1.1rem; }
+
+    .btn-draw {
+      width: 100%;
+      padding: 11px;
       border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, #00c896, #00a2ff);
+      background: linear-gradient(135deg, var(--green), var(--blue));
       color: #fff;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s;
-      box-shadow: 0 8px 18px rgba(0, 168, 148, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 22px rgba(0, 168, 148, 0.5);
+      transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.12s;
     }
-    .btn:active {
-      transform: translateY(1px) scale(0.99);
-      box-shadow: 0 4px 10px rgba(0, 168, 148, 0.35);
-      filter: brightness(0.98);
+    .btn-draw span.sparkle { font-size: 1.1rem; }
+    .btn-draw:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 5px 12px rgba(0, 168, 148, 0.5);
+      filter: brightness(0.97);
     }
+
+    /* === 抽到卡牌的特效（增強版） === */
     .result {
-      margin-top: 18px;
-      padding: 14px 12px;
-      border-radius: 16px;
+      margin-top: 16px;
+      padding: 14px 12px 12px;
+      border-radius: 18px;
       background: #ffffff;
-      border: 1px solid #e3e8ff;
+      border: 1px solid #e5e7eb;
       display: none;
+      transform-origin: center;
+      animation: fadeUp 0.35s ease-out;
     }
-    .result-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #333;
+
+    /* 傳說卡「金光・爆閃・放大」 */
+    .result.epic-glow {
+      animation: epicPulse 0.65s ease-out;
+      box-shadow:
+        0 0 12px rgba(255,215,0,0.7),
+        0 0 24px rgba(255,200,0,0.6),
+        0 0 48px rgba(255,180,0,0.45);
+    }
+
+    /* 稀有卡「柔光・放大」 */
+    .result.rare-glow {
+      animation: rarePulse 0.55s ease-out;
+      box-shadow:
+        0 0 12px rgba(255,180,0,0.45),
+        0 0 22px rgba(255,160,0,0.35);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes epicPulse {
+      0%   { transform: scale(0.92); box-shadow: 0 0 8px rgba(255,200,0,0.4); }
+      30%  { transform: scale(1.08); box-shadow: 0 0 40px rgba(255,220,0,0.9); }
+      60%  { transform: scale(1.03); box-shadow: 0 0 28px rgba(255,200,0,0.7); }
+      100% { transform: scale(1);   box-shadow: 0 0 20px rgba(255,190,0,0.5); }
+    }
+
+    @keyframes rarePulse {
+      0%   { transform: scale(0.95); box-shadow: 0 0 6px rgba(255,170,0,0.3); }
+      30%  { transform: scale(1.04); box-shadow: 0 0 20px rgba(255,180,0,0.6); }
+      100% { transform: scale(1);   box-shadow: 0 0 12px rgba(255,160,0,0.4); }
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 6px;
     }
+    .result-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #111827;
+    }
+    .result-chip {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .prize-main {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .prize-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      background: #f3f4ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .prize-name-wrap { flex: 1; }
     .prize-name {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .prize-rarity {
       font-size: 0.8rem;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
     }
     .prize-rarity span {
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 600;
     }
-    .rarity-rare {
-      background: #fff0dd;
-      color: #ff8a00;
-    }
-    .rarity-epic {
-      background: #f6e5ff;
-      color: #9b51e0;
-    }
-    .rarity-normal {
-      background: #e6f5ff;
-      color: #0366d6;
-    }
+    .rarity-epic  { background: #f3e8ff; color: #7c3aed; }
+    .rarity-rare  { background: #fef3c7; color: #b45309; }
+    .rarity-normal{ background: #e0f2fe; color: #0369a1; }
+
+    .category-label { font-size: 0.7rem; color: #6b7280; }
     .prize-desc {
-      font-size: 0.85rem;
-      color: #555;
-      margin-bottom: 6px;
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-bottom: 4px;
     }
     .points {
       font-size: 0.85rem;
-      color: #0f9d58;
-      margin-bottom: 4px;
-      font-weight: 600;
+      color: #16a34a;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
     .impact {
-      font-size: 0.8rem;
-      color: #777;
+      font-size: 0.78rem;
+      color: #6b7280;
     }
-    .footer {
+
+    /* 大獎池區塊 */
+    .grand-prize {
       margin-top: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: #020617;
+      border: 1px dashed #4b5563;
+      color: #e5e7eb;
+      display: none;
+    }
+    .grand-prize.unlocked {
+      display: block;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
+      border-style: solid;
+      border-color: #facc15;
+    }
+    .grand-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+    .grand-status {
+      font-size: 0.75rem;
+      color: #facc15;
+      margin-bottom: 8px;
+    }
+    .grand-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .grand-item {
+      padding: 8px 8px 7px;
+      border-radius: 12px;
+      background: #020617;
+      border: 1px solid #1f2937;
+    }
+    .grand-emoji {
+      font-size: 1.3rem;
+      margin-bottom: 2px;
+    }
+    .grand-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .grand-note {
+      font-size: 0.68rem;
+      color: #9ca3af;
+    }
+    .grand-foot {
+      font-size: 0.65rem;
+      color: #9ca3af;
+    }
+
+    .footer {
+      margin-top: 12px;
+      font-size: 0.68rem;
+      color: #9ca3af;
       text-align: center;
+    }
+
+    .brand-strip {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+    .brand-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
       font-size: 0.7rem;
-      color: #aaa;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* 彩帶效果 */
+    .burst {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti {
+      position: absolute;
+      width: 6px;
+      height: 10px;
+      background: #f97316;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confetti-fall 900ms ease-out forwards;
+    }
+    .confetti.c2 { background: #22c55e; }
+    .confetti.c3 { background: #3b82f6; }
+    .confetti.c4 { background: #e11d48; }
+    @keyframes confetti-fall {
+      from { opacity: 1; transform: translateY(-10px) rotate(0deg); }
+      to { opacity: 0; transform: translateY(40px) rotate(280deg); }
+    }
+
+    @media (min-width: 600px) {
+      body { padding: 32px 16px; }
+      .card { padding: 22px 22px 24px; }
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="title">超收玩家｜RePointers 積分獵人</div>
-    <div class="subtitle">感謝你掃描回收 QRcode，現在來抽一張永續卡吧！</div>
+    <div class="burst" id="burst"></div>
 
-    <div class="tag-row">
-      <div class="tag green">回收→積分</div>
-      <div class="tag">我的回收冒險日誌</div>
-      <div class="tag orange">假抽獎示範頁</div>
+    <div class="header">
+      <div class="logo-badge">♻️</div>
+      <div class="title-wrap">
+        <div class="title">超收玩家 × RePointers 積分獵人</div>
+        <div class="subtitle">
+          掃描宏全包材回收 QRcode，立即進入
+          <span class="chip">抽卡體驗（示意版）</span>
+        </div>
+        <div class="tag-row">
+          <div class="tag green">回收 → 積分</div>
+          <div class="tag">我的回收冒險日誌</div>
+          <div class="tag orange">遊戲化永續行為</div>
+        </div>
+      </div>
     </div>
 
-    <div class="info-box">
-      本頁為<span style="font-weight:600;">示範用假抽獎頁面</span>，不會真的發放獎品。<br>
-      但抽到的卡牌、積分與減碳數據都設計成<span style="font-weight:600;">接近真實系統的體驗</span>。
+    <!-- 類別選擇 -->
+    <div class="section-title">
+      <span>選擇今天的回收場景</span>
+      <small>不同場景有不同彩蛋卡牌</small>
+    </div>
+    <div class="scene-row" id="sceneRow">
+      <button class="scene-pill active" data-scene="all">
+        <span class="emoji">🌏</span>全部
+      </button>
+      <button class="scene-pill" data-scene="campus">
+        <span class="emoji">🏫</span>校園手搖杯
+      </button>
+      <button class="scene-pill" data-scene="city">
+        <span class="emoji">🚇</span>通勤便利商店
+      </button>
+      <button class="scene-pill" data-scene="event">
+        <span class="emoji">🎪</span>活動現場
+      </button>
+      <button class="scene-pill" data-scene="office">
+        <span class="emoji">🏢</span>辦公室茶水間
+      </button>
     </div>
 
-    <button class="btn" id="drawBtn">開始抽卡 🎲</button>
+    <!-- 積分進度條 -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progressText">今日積分進度：0 / 300</span>
+        <span id="progressHint">達到 300 分解鎖「大獎池示意」</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-inner" id="progressInner"></div>
+      </div>
+    </div>
 
+    <!-- 抽獎區 -->
+    <div class="lottery-box">
+      <div class="lottery-text">
+        <span class="icon">✨</span>
+        你已完成一次回收掃碼任務，身為「積分獵人」，現在可以抽一張今日的永續卡。
+      </div>
+      <button class="btn-draw" id="drawBtn">
+        <span class="sparkle">🎲</span>
+        抽一張今日卡牌
+      </button>
+    </div>
+
+    <!-- 結果卡 -->
     <div class="result" id="resultBox">
-      <div class="result-title">你今天身為「積分獵人」的戰利品：</div>
-      <div class="prize-name" id="prizeName"></div>
-      <div class="prize-rarity" id="prizeRarity"></div>
+      <div class="result-header">
+        <div class="result-title">今日戰利品已入帳</div>
+        <div class="result-chip" id="resultSceneText"></div>
+      </div>
+
+      <div class="prize-main">
+        <div class="prize-icon" id="prizeIcon">🌱</div>
+        <div class="prize-name-wrap">
+          <div class="prize-name" id="prizeName"></div>
+          <div class="prize-rarity" id="prizeRarity"></div>
+          <div class="category-label" id="categoryLabel"></div>
+        </div>
+      </div>
+
       <div class="prize-desc" id="prizeDesc"></div>
       <div class="points" id="pointsText"></div>
       <div class="impact" id="impactText"></div>
     </div>
 
+    <!-- 大獎池示意 -->
+    <div class="grand-prize" id="grandPrizeBox">
+      <div class="grand-title">🎁 大獎池示意（達標後解鎖）</div>
+      <div class="grand-status" id="grandStatus">目前尚未解鎖，持續累積積分中…</div>
+      <div class="grand-grid">
+        <div class="grand-item">
+          <div class="grand-emoji">🏎️</div>
+          <div class="grand-name">Lamborghini 超跑體驗日</div>
+          <div class="grand-note">示意獎項（假資料，用於提案展示）</div>
+        </div>
+        <div class="grand-item">
+          <div class="grand-emoji">📱</div>
+          <div class="grand-name">iPhone 旗艦機種</div>
+          <div class="grand-note">示意獎項，不代表實際發放內容</div>
+        </div>
+        <div class="grand-item">
+          <div class="grand-emoji">🛵</div>
+          <div class="grand-name">環保省油機車</div>
+          <div class="grand-note">示意：鼓勵低碳通勤的獎勵設計</div>
+        </div>
+        <div class="grand-item">
+          <div class="grand-emoji">🪙</div>
+          <div class="grand-name">黃金小條塊</div>
+          <div class="grand-note">示意：長期累積回收行為的高價值回饋</div>
+        </div>
+      </div>
+      <div class="grand-foot">
+        * 本區所有獎項為黑客松簡報示意用，不代表實際獎品內容；正式方案將由主辦單位與品牌端共同規劃。
+      </div>
+    </div>
+
+    <div class="brand-strip">
+      <span>Powered by</span>
+      <span class="brand-pill">宏全 × RePointers 積分獵人</span>
+    </div>
+
     <div class="footer">
-      此頁僅供 2025 永續智慧創新黑客松簡報示意使用。<br>
-      正式版本將串接真實回收與積分系統。
+      本頁為 2025 永續智慧創新黑客松「超收玩家」命題示範。<br>
+      正式版將串接真實回收數據與積分帳戶。
     </div>
   </div>
 
   <script>
-    // 假抽獎獎項池（可自由調整）
-    const prizes = [
-      {
-        name: "海洋保育大使",
-        rarity: "epic",
-        desc: "恭喜！你今天的回收行動，讓一隻假想海龜成功遠離塑膠袋。",
-        points: 50,
-        impact: "系統估算：等同減少約 0.8 公斤碳排。"
-      },
-      {
-        name: "減碳達人",
-        rarity: "rare",
-        desc: "你的每一次掃碼，都在替宏全 rPET 循環補上一塊拼圖。",
-        points: 30,
-        impact: "系統估算：等同種下一棵小樹 1 週的吸碳量。"
-      },
-      {
-        name: "日常回收英雄",
-        rarity: "normal",
-        desc: "看似平凡的回收動作，其實正在修復未來的日常風景。",
-        points: 10,
-        impact: "系統估算：等同少用一個新塑膠瓶的原生材料。"
-      },
-      {
-        name: "社區循環推手",
-        rarity: "rare",
-        desc: "你為附近的回收據點貢獻了一筆可被量化的回收紀錄。",
-        points: 25,
-        impact: "這筆數據未來可被納入 ESG 永續報告。"
-      }
+    // === 假卡牌資料 ===
+    const PRIZES = {
+      campus: [
+        {
+          name: "校園手搖回收隊長",
+          icon: "🧋",
+          rarity: "rare",
+          points: 35,
+          desc: "你號召同學把手搖杯杯身與杯蓋分開丟，成功減少一整桶混合垃圾。",
+          impact: "估算減少約 1.1 公斤碳排，等同讓校園操場少繞一圈開車。",
+        },
+        {
+          name: "社團永續宣傳王",
+          icon: "📣",
+          rarity: "normal",
+          points: 18,
+          desc: "你在社團活動攤位旁放了專屬回收 QRcode，讓路過同學順手掃碼回收。",
+          impact: "今天協助產生 20 筆可追蹤回收紀錄，可匯入校園 ESG 報表。",
+        },
+      ],
+      city: [
+        {
+          name: "通勤補水守護者",
+          icon: "🚇",
+          rarity: "normal",
+          points: 15,
+          desc: "你沒有把喝完的寶特瓶留在捷運車廂，而是掃碼後丟進回收桶。",
+          impact: "成功避免一個瓶子變成隨機街邊垃圾，並納入 rPET 再生料來源。",
+        },
+        {
+          name: "便利商店循環推手",
+          icon: "🏪",
+          rarity: "rare",
+          points: 28,
+          desc: "你在櫃檯旁多看了一眼，發現了超收玩家專用回收點，順手多掃了兩個瓶子。",
+          impact: "為合作通路貢獻 3 筆回收資料，幫助品牌盤點真實回收率。",
+        },
+      ],
+      event: [
+        {
+          name: "活動現場減塑大將",
+          icon: "🎪",
+          rarity: "epic",
+          points: 55,
+          desc: "你在音樂祭現場揪團掃碼回收，把身邊散落的瓶罐通通變成積分。",
+          impact: "估算減少約 2.4 公斤碳排，並為主辦單位換得一頁漂亮的 ESG 成果。",
+        },
+        {
+          name: "舞台前排環保 MVP",
+          icon: "🎧",
+          rarity: "rare",
+          points: 32,
+          desc: "你邊跟著節奏搖擺，邊把腳邊的空瓶撿起來掃碼。",
+          impact: "成功阻止 5 個瓶子被踩爛變成難以回收的碎片。",
+        },
+      ],
+      office: [
+        {
+          name: "茶水間回收規則訂定者",
+          icon: "🏢",
+          rarity: "rare",
+          points: 30,
+          desc: "你幫公司茶水間貼上回收 QRcode 教學，讓同事知道「喝完先掃再丟」。",
+          impact: "未來每個月都會多出數百筆可被量化的回收資料，直接進 ESG 報表。",
+        },
+        {
+          name: "會議室最後一個離開的人",
+          icon: "💡",
+          rarity: "normal",
+          points: 16,
+          desc: "你在收拾會議桌時，把遺留的瓶罐一起掃碼回收。",
+          impact: "今天幫公司省下一個垃圾袋的容量，也替清潔阿姨省了一點力氣。",
+        },
+      ],
+      all: [], // 下方填
+    };
+
+    // 合併卡池
+    PRIZES.all = [
+      ...PRIZES.campus,
+      ...PRIZES.city,
+      ...PRIZES.event,
+      ...PRIZES.office,
     ];
 
+    const sceneLabels = {
+      all: "全場共通卡池",
+      campus: "校園手搖杯場景卡池",
+      city: "通勤便利商店場景卡池",
+      event: "活動現場場景卡池",
+      office: "辦公室茶水間場景卡池",
+    };
+    const sceneIcons = {
+      all: "🌏",
+      campus: "🏫",
+      city: "🚇",
+      event: "🎪",
+      office: "🏢",
+    };
+
+    const btn = document.getElementById("drawBtn");
+    const resultBox = document.getElementById("resultBox");
+    const prizeNameEl = document.getElementById("prizeName");
+    const prizeRarityEl = document.getElementById("prizeRarity");
+    const prizeDescEl = document.getElementById("prizeDesc");
+    const pointsTextEl = document.getElementById("pointsText");
+    const impactTextEl = document.getElementById("impactText");
+    const categoryLabelEl = document.getElementById("categoryLabel");
+    const resultSceneTextEl = document.getElementById("resultSceneText");
+    const prizeIconEl = document.getElementById("prizeIcon");
+    const sceneRowEl = document.getElementById("sceneRow");
+    const burstEl = document.getElementById("burst");
+    const progressTextEl = document.getElementById("progressText");
+    const progressInnerEl = document.getElementById("progressInner");
+    const grandPrizeBox = document.getElementById("grandPrizeBox");
+    const grandStatusEl = document.getElementById("grandStatus");
+
+    let currentScene = "all";
+    let isDrawing = false;
+    let totalPoints = 0;
+    const goalPoints = 300;
+
+    function getRarityLabel(rarity) {
+      if (rarity === "epic")   return { text: "傳說卡", className: "rarity-epic" };
+      if (rarity === "rare")   return { text: "稀有卡",   className: "rarity-rare" };
+      return { text: "一般卡", className: "rarity-normal" };
+    }
+
     function drawPrize() {
-      // 簡單假權重：epic 稀有一點，normal 機率較高
-      const pool = [
-        prizes[0], // epic
-        prizes[1], prizes[1], // rare
-        prizes[2], prizes[2], prizes[2], // normal
-        prizes[3], prizes[3] // rare
-      ];
+      const pool = PRIZES[currentScene] || PRIZES.all;
       const idx = Math.floor(Math.random() * pool.length);
       return pool[idx];
     }
 
-    function getRarityLabel(rarity) {
-      if (rarity === "epic") {
-        return { text: "傳說卡", className: "rarity-epic" };
-      } else if (rarity === "rare") {
-        return { text: "稀有卡", className: "rarity-rare" };
-      } else {
-        return { text: "一般卡", className: "rarity-normal" };
+    function spawnConfetti(isEpic) {
+      burstEl.innerHTML = "";
+      const count = isEpic ? 24 : 14;
+      for (let i = 0; i < count; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti c" + ((i % 4) + 1);
+        c.style.left = 10 + Math.random() * 80 + "%";
+        c.style.top = -4 - Math.random() * 10 + "px";
+        c.style.animationDelay = (Math.random() * 0.25).toFixed(2) + "s";
+        burstEl.appendChild(c);
+      }
+      setTimeout(() => { burstEl.innerHTML = ""; }, 1000);
+    }
+
+    function updateProgress(points) {
+      totalPoints += points;
+      if (totalPoints > goalPoints) totalPoints = goalPoints;
+      const ratio = Math.min(1, totalPoints / goalPoints);
+      progressInnerEl.style.width = (ratio * 100).toFixed(0) + "%";
+      progressTextEl.textContent = `今日積分進度：${totalPoints} / ${goalPoints}`;
+
+      if (totalPoints >= goalPoints) {
+        grandPrizeBox.classList.add("unlocked");
+        grandStatusEl.textContent = "大獎池已解鎖！（示意：達標後可開啟實體好禮抽獎）";
       }
     }
 
-    const btn = document.getElementById("drawBtn");
-    const resultBox = document.getElementById("resultBox");
-    const prizeName = document.getElementById("prizeName");
-    const prizeRarity = document.getElementById("prizeRarity");
-    const prizeDesc = document.getElementById("prizeDesc");
-    const pointsText = document.getElementById("pointsText");
-    const impactText = document.getElementById("impactText");
-
     btn.addEventListener("click", () => {
-      const prize = drawPrize();
-      const rarity = getRarityLabel(prize.rarity);
+      if (isDrawing) return;
+      isDrawing = true;
+      btn.disabled = true;
+      btn.textContent = "抽卡中…";
 
-      prizeName.textContent = prize.name;
-      prizeDesc.textContent = prize.desc;
-      pointsText.textContent = `本次掃碼獲得：+${prize.points} 積分（示意用假數值）`;
-      impactText.textContent = prize.impact;
+      setTimeout(() => {
+        const prize = drawPrize();
+        const rarity = getRarityLabel(prize.rarity);
 
-      prizeRarity.innerHTML = `<span class="${rarity.className}">${rarity.text}</span>`;
+        prizeNameEl.textContent = prize.name;
+        prizeDescEl.textContent = prize.desc;
+        pointsTextEl.textContent = `本次示意積分：+${prize.points} 分（假數值僅供展示）`;
+        impactTextEl.textContent = prize.impact;
+        prizeIconEl.textContent = prize.icon || "🌱";
 
-      resultBox.style.display = "block";
+        prizeRarityEl.innerHTML = `<span class="${rarity.className}">${rarity.text}</span>`;
+        categoryLabelEl.textContent = sceneLabels[currentScene];
+        resultSceneTextEl.textContent =
+          (sceneIcons[currentScene] || "🌏") + " " + sceneLabels[currentScene];
+
+        // 套用特效＋彩帶
+        resultBox.classList.remove("epic-glow", "rare-glow");
+        const isEpic = prize.rarity === "epic";
+        if (isEpic) {
+          resultBox.classList.add("epic-glow");
+        } else if (prize.rarity === "rare") {
+          resultBox.classList.add("rare-glow");
+        }
+
+        resultBox.style.display = "block";
+        updateProgress(prize.points);
+        spawnConfetti(isEpic);
+
+        btn.disabled = false;
+        btn.innerHTML = `<span class="sparkle">🎲</span>再抽一張今日卡牌`;
+        isDrawing = false;
+      }, 420);
+    });
+
+    // 場景切換
+    sceneRowEl.addEventListener("click", (e) => {
+      const pill = e.target.closest(".scene-pill");
+      if (!pill) return;
+      const scene = pill.dataset.scene;
+      if (!scene) return;
+      currentScene = scene;
+      document.querySelectorAll(".scene-pill").forEach((el) =>
+        el.classList.remove("active")
+      );
+      pill.classList.add("active");
     });
   </script>
 </body>
